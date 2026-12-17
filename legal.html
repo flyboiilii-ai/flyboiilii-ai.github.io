@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal &amp; Policies — Hady Ashraf Ibrahim</title>
+  <meta name="description" content="Terms and Conditions, Privacy Policy, Exchange and Refund Policy, and Official Contact Address for Hady Ashraf Ibrahim." />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090c;
+      --surface: #0f1117;
+      --surface-2: #151822;
+      --blue: #1034a6;
+      --blue-bright: #2a5bff;
+      --text: #f2f4f8;
+      --muted: #9aa2b1;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Martian Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.65;
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(16, 52, 166, 0.28), transparent 65%),
+        var(--bg);
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 9, 12, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      box-shadow: 0 0 12px var(--blue-bright);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 14px 0 16px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      max-width: 660px;
+      font-size: 1rem;
+    }
+
+    /* Address / Business Info Card */
+    .info-card {
+      margin-top: 32px;
+      background: linear-gradient(135deg, rgba(16, 52, 166, 0.22), rgba(15, 17, 23, 0.95));
+      border: 1px solid rgba(42, 91, 255, 0.35);
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .info-item .label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .info-item .value {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .info-item a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      transition: border-color 0.2s ease;
+    }
+
+    .info-item a:hover {
+      border-color: var(--blue-bright);
+    }
+
+    /* Policy Sections */
+    main {
+      padding: 24px 0 80px;
+    }
+
+    section.policy {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 84px;
+    }
+
+    .sec-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--blue-bright);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 22px 0 8px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+
+    ul {
+      margin: 8px 0 18px 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 56px;
+      background: var(--blue);
+      color: var(--text);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .foot-inner a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .foot-inner a:hover {
+      border-bottom-color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 44px 0 32px;
+      }
+      .info-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">
+        <span class="dot"></span>
+        Hady Ashraf Ibrahim
+      </a>
+      <nav class="nav-links" aria-label="Legal sections">
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#refund">Exchange &amp; Refund</a>
+        <a href="#contact">Address &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <p class="mono">Legal Documentation &bull; Effective December 2026</p>
+      <h1>Terms, Privacy &amp; Refund Policies</h1>
+      <p class="hero-sub">
+        Official legal terms, privacy practices, exchange and refund policies, and registered business contact details for digital strategy, branding, web development, and AI services provided by Hady Ashraf Ibrahim.
+      </p>
+
+      <div class="info-card" id="contact">
+        <div class="info-item">
+          <span class="label">Legal Name / Entity</span>
+          <div class="value">Hady Ashraf Ibrahim</div>
+        </div>
+        <div class="info-item">
+          <span class="label">Registered Address</span>
+          <!-- REPLACE THE TEXT BELOW WITH YOUR EXACT ADDRESS MATCHING YOUR ATTACHED DOCUMENTS -->
+          <div class="value">[ENTER YOUR EXACT STREET ADDRESS HERE], Heliopolis, Cairo, Egypt</div>
+        </div>
+        <div class="info-item">
+          <span class="label">Phone</span>
+          <div class="value"><a href="tel:+201066005885">+20 106 600 5885</a></div>
+        </div>
+        <div class="info-item">
+          <span class="label">Email</span>
+          <div class="value"><a href="mailto:flyboiilii.ai@gmail.com">flyboiilii.ai@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- 1. TERMS AND CONDITIONS -->
+      <section class="policy" id="terms">
+        <span class="sec-tag">01 / Terms and Conditions</span>
+        <h2>Terms and Conditions</h2>
+        <p>
+          By accessing <strong>flyboiilii-ai.github.io</strong> or purchasing any digital service, consultation, software solution, or creative deliverable from <strong>Hady Ashraf Ibrahim</strong>, you agree to be bound by these Terms and Conditions.
+        </p>
+
+        <h3>1. Scope of Services</h3>
+        <p>
+          Services include digital marketing strategy, brand identity design, custom website and software development, and AI workflow automation. Specific deliverables, timelines, and pricing are agreed upon in writing prior to project commencement.
+        </p>
+
+        <h3>2. Payments &amp; Billing</h3>
+        <ul>
+          <li>All prices are stated in the agreed currency (USD or EGP) and are payable via approved electronic payment methods or bank transfer.</li>
+          <li>Project work begins upon receipt of the agreed deposit or full payment.</li>
+          <li>Invoices are due according to the milestone schedule defined in the project proposal.</li>
+        </ul>
+
+        <h3>3. Intellectual Property</h3>
+        <p>
+          Upon receipt of full payment, ownership of the final agreed deliverables transfers to the client. Hady Ashraf Ibrahim retains the right to display completed work in portfolio showcases unless a separate non-disclosure agreement (NDA) is signed.
+        </p>
+
+        <h3>4. Limitation of Liability</h3>
+        <p>
+          Services are provided on an "as-is" and "as-available" basis. To the maximum extent permitted by applicable law, Hady Ashraf Ibrahim shall not be liable for any indirect, incidental, or consequential damages arising from the use of delivered digital assets or third-party platforms.
+        </p>
+
+        <h3>5. Governing Law</h3>
+        <p>
+          These Terms and Conditions are governed by and construed in accordance with the laws of the Arab Republic of Egypt.
+        </p>
+      </section>
+
+      <!-- 2. PRIVACY POLICY -->
+      <section class="policy" id="privacy">
+        <span class="sec-tag">02 / Privacy Policy</span>
+        <h2>Privacy Policy</h2>
+        <p>
+          Your privacy is important. This Privacy Policy explains how <strong>Hady Ashraf Ibrahim</strong> collects, uses, and protects your personal information when you visit this website or engage our services.
+        </p>
+
+        <h3>1. Information We Collect</h3>
+        <ul>
+          <li><strong>Contact Information:</strong> Name, email address, phone number, and business details voluntarily provided when you reach out or request a quote.</li>
+          <li><strong>Billing Information:</strong> Payment details are processed securely through third-party payment gateways; we do not store full credit or debit card numbers on our servers.</li>
+          <li><strong>Technical Data:</strong> Standard browser and device information automatically logged by hosting infrastructure (GitHub Pages) for security and reliability.</li>
+        </ul>
+
+        <h3>2. How We Use Your Information</h3>
+        <ul>
+          <li>To deliver requested services, communicate project updates, and provide customer support.</li>
+          <li>To process payments, issue invoices, and comply with legal and accounting obligations.</li>
+        </ul>
+
+        <h3>3. Data Sharing &amp; Security</h3>
+        <p>
+          We never sell, rent, or trade your personal information to third parties. Information is only shared with trusted payment processors or service providers strictly necessary to fulfill your order or comply with legal requirements.
+        </p>
+
+        <h3>4. Your Rights</h3>
+        <p>
+          You may request access to, correction of, or deletion of your personal data at any time by contacting <a href="mailto:flyboiilii.ai@gmail.com" style="color: var(--text);">flyboiilii.ai@gmail.com</a>.
+        </p>
+      </section>
+
+      <!-- 3. EXCHANGE AND REFUND POLICY -->
+      <section class="policy" id="refund">
+        <span class="sec-tag">03 / Exchange and Refund Policy</span>
+        <h2>Exchange and Refund Policy</h2>
+        <p>
+          We are committed to delivering high-quality digital services and ensuring client satisfaction. Because our offerings consist of custom digital services, consultations, and digital deliverables, the following exchange and refund terms apply:
+        </p>
+
+        <h3>1. Cancellation &amp; Full Refund</h3>
+        <ul>
+          <li><strong>Before Work Begins:</strong> Clients may request a full refund within <strong>7 days</strong> of payment if project work, design, or consultation has not yet commenced.</li>
+          <li><strong>Consultations:</strong> Scheduled sessions may be rescheduled or refunded in full if canceled at least <strong>24 hours</strong> before the appointment time.</li>
+        </ul>
+
+        <h3>2. Exchange &amp; Revisions</h3>
+        <ul>
+          <li>If a deliverable does not match the agreed project brief, clients are entitled to an <strong>exchange of scope adjustments or revisions</strong> at no additional cost within <strong>14 days</strong> of delivery.</li>
+          <li>Unused service credits or deposits may be exchanged toward another service of equal or greater value upon mutual written agreement.</li>
+        </ul>
+
+        <h3>3. Partial Refunds &amp; Non-Refundable Items</h3>
+        <ul>
+          <li>Once work has commenced on custom web development, branding, or AI systems, refunds are prorated based on uncompleted milestones.</li>
+          <li>Completed milestones that have been approved and delivered, as well as third-party expenses (such as domains, hosting, or software licenses purchased on the client's behalf), are non-refundable.</li>
+        </ul>
+
+        <h3>4. Refund Processing</h3>
+        <p>
+          To request an exchange or refund, email <a href="mailto:flyboiilii.ai@gmail.com" style="color: var(--text);">flyboiilii.ai@gmail.com</a> or call <a href="tel:+201066005885" style="color: var(--text);">+20 106 600 5885</a> with your invoice reference. Approved refunds are processed back to the original payment method within <strong>7 to 14 business days</strong>.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>&copy; 2026 Hady Ashraf Ibrahim &bull; Cairo, Egypt</span>
+      <a href="./">&larr; Back to Portfolio</a>
+    </div>
+  </footer>
+
+</body>
+</html>
