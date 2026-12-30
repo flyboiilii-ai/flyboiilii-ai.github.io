@@ -50,6 +50,34 @@
     d.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); } });
   }
 
+  /* ---------- legal: open on wide screens, folded on phones ---------- */
+  var policies = $$(".policy"), narrow = window.matchMedia("(max-width: 960px)");
+  function foldLegal() { policies.forEach(function (p) { p.open = !narrow.matches; }); }
+  if (policies.length) {
+    foldLegal();
+    if (narrow.addEventListener) narrow.addEventListener("change", foldLegal);
+    policies.forEach(function (p) { $("summary", p).tabIndex = narrow.matches ? 0 : -1; });
+  }
+  /* a link to something folded or hidden opens it first */
+  function reveal(el) {
+    if (window.__openHash) window.__openHash("#" + el.id);
+    if (el.tagName === "DETAILS") el.open = true;
+  }
+  /* arriving with a # link (the old /legal.html does): land on the section once the layout has settled */
+  function arrive() {
+    var el = location.hash.length > 1 && d.getElementById(location.hash.slice(1));
+    if (!el) return;
+    reveal(el);
+    if (el.id === "legal") policies.forEach(function (p) { p.open = true; });
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    var go = function () {
+      if (window.__lenis) { window.__lenis.resize(); window.__lenis.scrollTo(el, { offset: el.id === "top" ? 0 : -12, immediate: true, force: true }); }
+      else el.scrollIntoView();
+    };
+    go(); setTimeout(go, 350);
+  }
+  window.addEventListener("load", function () { setTimeout(arrive, 60); });
+
   /* ---------- nav state + section label ---------- */
   var nav = $("#nav");
   var onScrollNav = function () { nav.classList.toggle("scrolled", window.scrollY > 40); };
@@ -209,6 +237,7 @@
         var el = d.getElementById(id.slice(1));
         if (!el) return;
         e.preventDefault();
+        reveal(el);
         if (lenis) lenis.scrollTo(el, { offset: id === "#top" ? 0 : -12, duration: 1.6, easing: function (x) { return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); } });
         else el.scrollIntoView({ behavior: "smooth" });
         if (history.replaceState) history.replaceState(null, "", id);

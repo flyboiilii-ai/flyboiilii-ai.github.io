@@ -7,15 +7,19 @@ index.html                 the page (all content and markup)
 assets/
   css/site.css             design tokens, layout, themes per case study
   js/site.js               smooth scroll, hero entrance, credits roll, stacked sheets, JobPilot demo, AI reel
+  js/challenge-data.js     the $50,000 challenge: one line per website
+  js/challenge.js          the shelf of the newest five websites, and the View more list
   js/pigment.js            the Egyptian blue WebGL field behind the hero
   js/tooth.js              the live 3D dental arch in the El Hoshy case (three.js, loads only near that section)
   vendor/                  GSAP 3.14.2 (+ ScrollTrigger, SplitText), Lenis 1.3.27, three.js r187 (module build)
   3d/                      hoshy-arch.glb (Draco) and the Draco decoder
   fonts/                   Archivo (variable width + weight), Martian Mono, Alexandria (Arabic)
   img/                     original portfolio images (ORIA, Sandra, AI clips, portrait)
+  img/challenge/           pictures of each challenge website: day-N-desktop, day-N-phone, day-N-thumb
   img/work/                images for the 2026 projects, AVIF + WebP in several widths
   og.jpg                   1200×630 preview image for links shared on LinkedIn, WhatsApp, X
   favicon.svg
+legal.html                 only sends the old /legal.html address to the #legal section; keep it
 _headers                   security headers for Netlify only; GitHub Pages ignores it
 ```
 
@@ -38,6 +42,8 @@ Or with git: commit and `git push` to `main`.
 
 ## Editing
 
+- **Add a challenge website:** add one line to `assets/js/challenge-data.js` and its pictures to `assets/img/challenge/`. The newest five and the View more list update themselves.
+- **Legal:** the last section of `index.html`, with `#legal`, `#terms`, `#privacy` and `#refund` links.
 - **Text:** everything is in `index.html`; search for the words you want to change.
 - **Add an AI clip to the reel:** copy one `<li class="clip">` inside `[data-reel-track]`, change the Instagram link, the title and the account line, and add its cover to `assets/img/` as `clip-<post id>-180/270/360.avif` and `.webp`.
 - **Replace a photo:** export AVIF and WebP at the same widths and names. Never upscale: the largest width must not exceed the original's.
