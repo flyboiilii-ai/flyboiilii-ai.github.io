@@ -122,10 +122,12 @@
 
   if ("IntersectionObserver" in window) {
     /* fetch a little before it comes into view, play once it is in view */
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { load(open); kick(); } }, { rootMargin: "300px 0px" }).observe(shelf);
+    new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; if (visible) { load(open); kick(); } }, { rootMargin: "300px 0px" }).observe(shelf);
     var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; shelf.classList.add("seen");
-      if (es[0].intersectionRatio < 0.4) return;
+      /* the last entry is the newest: a link straight to the section queues "not yet" and "in view" together */
+      var e = es[es.length - 1];
+      if (!e.isIntersecting) return; shelf.classList.add("seen");
+      if (e.intersectionRatio < 0.4) return;
       io.disconnect(); if (!reduce && !open.to) { glide = performance.now() + 1100; kick(); }
     }, { threshold: [0.05, 0.4] }); io.observe(shelf);
   } else { visible = true; load(open); shelf.classList.add("seen"); }
