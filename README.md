@@ -9,6 +9,7 @@ assets/
   js/site.js               smooth scroll, hero entrance, credits roll, stacked sheets, JobPilot demo, AI reel
   js/challenge-data.js     the $50,000 challenge: one line per website
   js/challenge.js          the shelf of the newest five websites, and the View more list
+  js/crm.js                the booking calendar illustration in the CRMs section (made-up homes and dates)
   js/pigment.js            the Egyptian blue WebGL field behind the hero
   js/tooth.js              the live 3D dental arch in the El Hoshy case (three.js, loads only near that section)
   vendor/                  GSAP 3.14.2 (+ ScrollTrigger, SplitText), Lenis 1.3.27, three.js r187 (module build)
@@ -26,7 +27,7 @@ _headers                   security headers for Netlify only; GitHub Pages ignor
 ## Design notes
 
 - **Palette.** Kohl `#0C0D11`, Tura limestone `#E6E4DE`, Egyptian blue `#1235A8`, Glow `#8AA2FF`. Egyptian blue is thought to be the first synthetic pigment, made in Egypt more than 4,500 years ago.
-- **Case studies wear their own colours.** Each case is a `<section class="sheet t-…">`; the `t-hoshy`, `t-jobpilot`, `t-oria`, `t-sandra` and `t-escape` themes in `site.css` set its ground, ink, muted text and accent.
+- **Case studies wear their own colours.** Each case is a `<section class="sheet t-…">`; the `t-escape`, `t-camel`, `t-hoshy`, `t-jobpilot`, `t-oria` and `t-sandra` themes in `site.css` set its ground, ink, muted text and accent.
 - **Type.** Archivo (its width axis animates on the hero name), Martian Mono for labels, Alexandria for Arabic.
 - **Motion.** Everything that moves is skipped under "reduce motion", and the page is complete without JavaScript.
 
@@ -43,6 +44,8 @@ Or with git: commit and `git push` to `main`.
 ## Editing
 
 - **Add a challenge website:** add one line to `assets/js/challenge-data.js` and its pictures to `assets/img/challenge/`. The newest five and the View more list update themselves.
+- **Order of the work:** newest first. Escape Away, Camel Solutions, El Hoshy, JobPilot, ORIA, Sandra, then the CRMs section, then More builds last. A new case goes on top, and in the `.work-index` list.
+- **CRM screens:** the CRMs section (`#crm`) holds one article per system. Only add real screens with made-up or hidden customer data.
 - **Legal:** the last section of `index.html`, with `#legal`, `#terms`, `#privacy` and `#refund` links.
 - **Text:** everything is in `index.html`; search for the words you want to change.
 - **Add an AI clip to the reel:** copy one `<li class="clip">` inside `[data-reel-track]`, change the Instagram link, the title and the account line, and add its cover to `assets/img/` as `clip-<post id>-180/270/360.avif` and `.webp`.

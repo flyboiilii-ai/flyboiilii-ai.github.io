@@ -90,7 +90,7 @@
         if (!en.isIntersecting) return;
         var el = en.target;
         var id = el.id;
-        var group = { hoshy: "work", jobpilot: "work", oria: "work", sandra: "work", escape: "work", reel: "growth" }[id] || id;
+        var group = { hoshy: "work", jobpilot: "work", oria: "work", sandra: "work", escape: "work", camel: "work", reel: "growth" }[id] || id;
         navLinks.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + group); });
       });
     }, { rootMargin: "-48% 0px -48% 0px" });
