@@ -1,12 +1,15 @@
 # Hady Ashraf · portfolio
 
-A single static page. No build step, no framework. Hosted on GitHub Pages at https://flyboiilii-ai.github.io/.
+A single static page, no framework. After editing `index.html`, run `python3 tools/build.py`: it remakes the short addresses. Hosted on GitHub Pages at https://flyboiilii-ai.github.io/.
 
 ```
 index.html                 the page (all content and markup)
 assets/
   css/site.css             design tokens, layout, themes per case study
   js/site.js               smooth scroll, hero entrance, credits roll, stacked sheets, JobPilot demo, AI reel
+  page.html                the whole page, which each short address brings in around its own part (made by tools/build.py)
+  og/                      share pictures, 1200×630, one per address
+  js/routes.js             the addresses, for site.js (made by tools/build.py)
   js/challenge-data.js     the $50,000 challenge: one line per website
   js/challenge.js          the shelf (Day 1, then the newest three), and the View more list
   js/crm.js                the booking calendar illustration in the CRMs section (made-up homes and dates)
@@ -20,7 +23,9 @@ assets/
   img/work/                images for the 2026 projects, AVIF + WebP in several widths
   og.jpg                   1200×630 preview image for links shared on LinkedIn, WhatsApp, X
   favicon.svg
-legal.html                 only sends the old /legal.html address to the #legal section; keep it
+oria.html, crm.html ...    the short addresses (/oria, /crm ...), made by tools/build.py: never edit them by hand
+tools/build.py             the list of addresses, with the title, description and share picture of each
+sitemap.xml, robots.txt, 404.html   made by tools/build.py too
 _headers                   security headers for Netlify only; GitHub Pages ignores it
 ```
 
@@ -36,12 +41,15 @@ _headers                   security headers for Netlify only; GitHub Pages ignor
 Using the website (no tools needed):
 
 1. Open https://github.com/flyboiilii-ai/flyboiilii-ai.github.io and sign in.
-2. **Add file → Upload files.** Drag in `index.html`, `README.md`, `_headers` and the whole **`assets`** folder (drop the folder itself so the files land under `assets/…`).
+2. **Add file → Upload files.** Drag in every file of the folder and the whole **`assets`** folder (drop the folder itself so the files land under `assets/…`).
 3. **Commit changes.** Wait one to two minutes, then open https://flyboiilii-ai.github.io/ and refresh with Ctrl+F5.
 
 Or with git: commit and `git push` to `main`.
 
 ## Editing
+
+- **Addresses:** every part has a one-word address. A click scrolls and changes the address; opening it lands on that part; old `#` links still work. To add one, give the part an `id`, link to it as `/word` and add a line to `ROUTES` in `tools/build.py`.
+- **After any change to `index.html`, the css or the js:** run `python3 tools/build.py`, then commit everything.
 
 - **Add a challenge website:** add one line to `assets/js/challenge-data.js` and its pictures to `assets/img/challenge/`. Day 1 stays first; the newest three and the View more list update themselves. A day shows from 6 PM Cairo time on its date.
 - **Skipped a day of the challenge:** change one setting, `CHALLENGE_NEXT` at the top of `assets/js/challenge-data.js`. `day` is the next day that is not posted yet and `date` is when it goes out; every later day moves with it.

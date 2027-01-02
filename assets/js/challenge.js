@@ -11,7 +11,7 @@
   var small = window.matchMedia("(max-width: 860px)"), tiny = window.matchMedia("(max-width: 560px)");
   /* phones show the phone version, tablets the desktop one, computers both */
   function shown(kind) { return tiny.matches ? kind === "phone" : small.matches ? kind === "desktop" : true; }
-  var DIR = "assets/img/challenge/day-";
+  var DIR = "/assets/img/challenge/day-";
   function el(tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
 
@@ -174,13 +174,13 @@
     all.hidden = !on; more.setAttribute("aria-expanded", on ? "true" : "false"); more.firstChild.textContent = on ? "Show less " : "View more ";
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
-  /* "#challenge-all" opens the list wherever the link comes from, before the page scrolls to it */
-  window.__openHash = function (h) { if (h === "#challenge-all" && all.hidden) toggle(true); };
+  /* /websites opens the list wherever the link comes from, before the page scrolls to it */
+  window.__openPart = function (id) { if (id === "challenge-all" && all.hidden) toggle(true); };
   more.addEventListener("click", function () {
     var on = all.hidden; toggle(on);
     var to = on ? all : d.getElementById("challenge");
     if (window.__lenis) window.__lenis.scrollTo(to, { offset: on ? -96 : 0, duration: 1.2 }); else to.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    if (history.replaceState) history.replaceState(null, "", on ? "#challenge-all" : "#challenge");
+    if (window.__address) window.__address(on ? "challenge-all" : "challenge", true);
   });
   more.hidden = false;
 })();

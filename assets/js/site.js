@@ -58,25 +58,75 @@
     if (narrow.addEventListener) narrow.addEventListener("change", foldLegal);
     policies.forEach(function (p) { $("summary", p).tabIndex = narrow.matches ? 0 : -1; });
   }
-  /* a link to something folded or hidden opens it first */
+  /* ---------- addresses: every part has its own short one (/oria, /crm), listed in routes.js ----------
+     A click scrolls and changes the address. Opening or refreshing an address lands on its part. Back returns to where you were.
+     Old # links land in the same place and turn into the short address. */
+  var routes = window.ROUTES || [], byId = {}, byPath = {};
+  routes.forEach(function (r) { byId[r.id] = r; byPath[r.path] = r; });
+  function onLoad(fn) { if (d.readyState === "complete") fn(); else window.addEventListener("load", fn); }
+  function clean(path) { return path.toLowerCase().replace(/(.)\/+$/, "$1").replace(/\.html$/, "").replace(/^\/index$/, "/"); }
   function reveal(el) {
-    if (window.__openHash) window.__openHash("#" + el.id);
+    if (window.__openPart) window.__openPart(el.id);
     if (el.tagName === "DETAILS") el.open = true;
   }
-  /* arriving with a # link (the old /legal.html does): land on the section once the layout has settled */
-  function arrive() {
-    var el = location.hash.length > 1 && d.getElementById(location.hash.slice(1));
-    if (!el) return;
+  function yOf(el) {
+    /* a case sheet that is pinned or already passed is moved by the scroll effect: measure its resting place */
+    var r = el.getBoundingClientRect().top, pin = el.closest(".pin-spacer");
+    if (pin && pin.firstElementChild) r += pin.getBoundingClientRect().top - pin.firstElementChild.getBoundingClientRect().top;
+    return Math.max(0, r + window.scrollY - (el.id === "top" || el.matches(".sec") ? 0 : 96));
+  }
+  function jump(y) { if (window.__lenis) { window.__lenis.resize(); window.__lenis.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y); }
+  function address(id, replace) {
+    var r = byId[id]; if (!r || !history.pushState) return;
+    if (clean(location.pathname) !== r.path || location.pathname !== r.path || location.hash) history[replace ? "replaceState" : "pushState"]({}, "", r.path);
+    d.title = r.title;
+  }
+  window.__address = address;
+  function keepY() { try { history.replaceState({ y: Math.round(window.scrollY) }, ""); } catch (e) {} }
+
+  d.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a || a.target || a.origin !== location.origin) return;
+    if (a.getAttribute("href") === "#main") { e.preventDefault(); var m = $("#main"); m.tabIndex = -1; m.focus(); return; }
+    var r = byPath[clean(a.pathname)], el = r && d.getElementById(r.id); if (!el) return;
+    e.preventDefault(); free(); reveal(el);
+    keepY(); address(r.id);
+    if (window.__lenis) window.__lenis.scrollTo(yOf(el), { duration: 1.6, easing: function (x) { return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); } });
+    else window.scrollTo({ top: yOf(el), behavior: reduce ? "auto" : "smooth" });
+    if (!el.hasAttribute("tabindex")) el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+  });
+  window.addEventListener("popstate", function (e) {
+    var r = byPath[clean(location.pathname)], el = r && d.getElementById(r.id); if (!el) return;
+    d.title = r.title; reveal(el); free();
+    jump(e.state && e.state.y != null ? e.state.y : yOf(el));
+  });
+  window.addEventListener("pagehide", keepY);
+  var keepT; window.addEventListener("scroll", function () { clearTimeout(keepT); keepT = setTimeout(function () { if (!hold) keepY(); }, 400); }, { passive: true }); /* so a refresh returns to the same spot */
+
+  /* arriving: hold the place while fonts, pictures and the scroll effects settle, and let go the moment the visitor moves */
+  var hold = null;
+  function free() { hold = null; }
+  function settle() { if (hold) jump(hold()); }
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (n) { window.addEventListener(n, free, { passive: true }); });
+  (function () {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var st = history.state, nav0 = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var el = location.hash.length > 1 && d.getElementById(location.hash.slice(1)), r;
+    if (el && byId[el.id]) address(el.id, true);
+    else { r = byPath[clean(location.pathname)]; el = r && d.getElementById(r.id); if (el && location.pathname !== r.path) address(r.id, true); }
+    var back = nav0 && nav0.type !== "navigate" && st && st.y != null;
+    if (!el || (el.id === "top" && !back)) return;
     reveal(el);
     if (el.id === "legal") policies.forEach(function (p) { p.open = true; });
-    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-    var go = function () {
-      if (window.__lenis) { window.__lenis.resize(); window.__lenis.scrollTo(el, { offset: el.id === "top" ? 0 : -12, immediate: true, force: true }); }
-      else el.scrollIntoView();
-    };
-    go(); setTimeout(go, 350);
-  }
-  window.addEventListener("load", function () { setTimeout(arrive, 60); });
+    hold = back ? function () { return st.y; } : function () { return yOf(el); };
+    settle();
+    onLoad(function () { setTimeout(function () {
+      if (!hold) return;
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      settle(); setTimeout(settle, 350); setTimeout(function () { settle(); free(); }, 2500);
+    }, 60); });
+  })();
 
   /* ---------- nav state + section label ---------- */
   var nav = $("#nav");
@@ -91,7 +141,7 @@
         var el = en.target;
         var id = el.id;
         var group = { hoshy: "work", jobpilot: "work", oria: "work", sandra: "work", escape: "work", camel: "work", reel: "growth" }[id] || id;
-        navLinks.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + group); });
+        navLinks.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "/" + group); });
       });
     }, { rootMargin: "-48% 0px -48% 0px" });
     $$("[data-show]").forEach(function (s) { io.observe(s); });
@@ -230,21 +280,6 @@
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
       gsap.ticker.lagSmoothing(0);
     }
-    $$('a[href^="#"]').forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        var id = a.getAttribute("href");
-        if (!id || id.length < 2) return;
-        var el = d.getElementById(id.slice(1));
-        if (!el) return;
-        e.preventDefault();
-        reveal(el);
-        if (lenis) lenis.scrollTo(el, { offset: id === "#top" ? 0 : -12, duration: 1.6, easing: function (x) { return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); } });
-        else el.scrollIntoView({ behavior: "smooth" });
-        if (history.replaceState) history.replaceState(null, "", id);
-        el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true });
-      });
-    });
-
     var mm = gsap.matchMedia();
 
     /* ---------- hero entrance ---------- */
@@ -295,6 +330,7 @@
     /* ---------- headings rise line by line ---------- */
     if (window.SplitText) {
       $$(".h-sec, .case-title").forEach(function (h) {
+        if (h.closest("[data-still]")) return; /* the part the visitor arrived on is already on screen */
         var split = window.SplitText.create(h, { type: "lines", mask: "lines", linesClass: "ln", autoSplit: true,
           onSplit: function (self) {
             return gsap.from(self.lines, { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09, scrollTrigger: { trigger: h, start: "top 86%", once: true } });
@@ -305,6 +341,7 @@
 
     /* ---------- images develop as they enter ---------- */
     $$("[data-reveal]").forEach(function (el) {
+      if (el.closest("[data-still]")) return;
       var img = $("img", el);
       gsap.fromTo(el, { clipPath: "inset(14% 8% 14% 8% round 14px)" }, { clipPath: "inset(0% 0% 0% 0% round 12px)", duration: 1.5, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
       if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%", once: true }, clearProps: "transform" });
@@ -358,7 +395,8 @@
     }
 
     /* keep triggers honest once late images and fonts settle */
-    window.addEventListener("load", function () { ST.refresh(); });
+    ST.addEventListener("refresh", settle);
+    onLoad(function () { ST.refresh(); });
     window.__st = ST;
   }
 })();
@@ -465,7 +503,7 @@
   btn.addEventListener("click", function () {
     if (full) return;
     var v = full = document.createElement("video");
-    v.className = "mv-full"; v.controls = true; v.preload = "auto"; v.src = "assets/video/uber-mubhvm.mp4";
+    v.className = "mv-full"; v.controls = true; v.preload = "auto"; v.src = "/assets/video/uber-mubhvm.mp4";
     v.setAttribute("aria-label", "UBER by MUBHVM, music video"); /* no playsinline: an iPhone opens it in its own full screen player */
     v.addEventListener("ended", function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); close(); });
     v.addEventListener("error", close);

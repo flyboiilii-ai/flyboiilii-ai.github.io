@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /assets/page.html
+
+Sitemap: https://flyboiilii-ai.github.io/sitemap.xml

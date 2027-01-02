@@ -4,8 +4,8 @@
    Loads three.js only when the section is near, and never on reduced motion, Save-Data,
    weak devices or without WebGL2: the still render stays in place. */
 const host = document.querySelector("[data-tooth]");
-const MODEL = "assets/3d/hoshy-arch.glb";
-const DRACO = "assets/3d/draco/";
+const MODEL = "/assets/3d/hoshy-arch.glb";
+const DRACO = "/assets/3d/draco/";
 
 if (host) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
