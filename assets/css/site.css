@@ -1190,4 +1190,3 @@ a.ph:hover img, .ph.zoom:hover img { transform: scale(1.03); }
 .tool-g li { font-size: 18px; font-weight: 600; line-height: 1.25; }
 @media (max-width: 1100px) { .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tool-g li { font-size: 17px; } }
-.tool-g h4 span { display: block; margin-top: 2px; color: var(--accent); text-transform: none; letter-spacing: 0; }

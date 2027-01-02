@@ -26,12 +26,12 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/martian-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=bea76a42">
+<link rel="stylesheet" href="/assets/css/site.css?v=242b117d">
 <script>document.documentElement.classList.replace("no-js", "js");</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Hady Ashraf","alternateName":["Hady Ashraf Ibrahim","هادي أشرف"],"url":"https://flyboiilii-ai.github.io/","image":"https://flyboiilii-ai.github.io/assets/img/hady-400.webp","email":"mailto:flyboiilii.ai@gmail.com","jobTitle":"Brand systems, AI production, websites and growth","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"knowsLanguage":["ar","en"],"knowsAbout":["Brand strategy","Brand identity","AI image generation","AI video","Web development","Three.js","AI agents","Voice agents","Organic social growth","Web3 marketing"],"sameAs":["https://www.linkedin.com/in/hady-ashraf-entrepreneur/","https://www.instagram.com/flyboiilii/","https://www.tiktok.com/@flyboiilii"]}
 </script>
-<link rel="preload" href="/assets/page.html?v=117a03df" as="fetch" crossorigin>
+<link rel="preload" href="/assets/page.html?v=5f5d8bdf" as="fetch" crossorigin>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -142,13 +142,13 @@
   var d = document, own = d.getElementById("legal"), at = d.getElementById("terms");
   function place() { var s = at.closest("[hidden]"); if (!s) scrollTo(0, at.getBoundingClientRect().top + scrollY - (at.matches(".sec") ? 0 : 96)); }
   function start() {
-    ["/assets/vendor/gsap.min.js", "/assets/vendor/ScrollTrigger.min.js", "/assets/vendor/SplitText.min.js", "/assets/vendor/lenis.min.js", "/assets/js/pigment.js?v=bea76a42", "/assets/js/routes.js?v=bea76a42", "/assets/js/challenge-data.js?v=bea76a42", "/assets/js/challenge.js?v=bea76a42", "/assets/js/crm.js?v=bea76a42", "/assets/js/site.js?v=bea76a42"].forEach(function (src) { var s = d.createElement("script"); s.src = src; s.async = false; d.body.appendChild(s); });
-    var m = d.createElement("script"); m.type = "module"; m.src = "/assets/js/tooth.js?v=bea76a42"; d.body.appendChild(m);
+    ["/assets/vendor/gsap.min.js", "/assets/vendor/ScrollTrigger.min.js", "/assets/vendor/SplitText.min.js", "/assets/vendor/lenis.min.js", "/assets/js/pigment.js?v=242b117d", "/assets/js/routes.js?v=242b117d", "/assets/js/challenge-data.js?v=242b117d", "/assets/js/challenge.js?v=242b117d", "/assets/js/crm.js?v=242b117d", "/assets/js/site.js?v=242b117d"].forEach(function (src) { var s = d.createElement("script"); s.src = src; s.async = false; d.body.appendChild(s); });
+    var m = d.createElement("script"); m.type = "module"; m.src = "/assets/js/tooth.js?v=242b117d"; d.body.appendChild(m);
   }
   own.setAttribute("data-still", "");
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (at !== own) place();
-  fetch("/assets/page.html?v=117a03df").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+  fetch("/assets/page.html?v=5f5d8bdf").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
     var page = new DOMParser().parseFromString(t, "text/html"), twin = page.getElementById(own.id), h = own.querySelector("[data-h]");
     if (h) { var i = [].indexOf.call(own.querySelectorAll("h1,h2,h3"), h), b = twin.querySelectorAll("h1,h2,h3")[i]; h.replaceWith(d.importNode(b, true)); }
     twin.replaceWith(own);
