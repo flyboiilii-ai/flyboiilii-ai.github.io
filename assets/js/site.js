@@ -323,8 +323,8 @@
       mm.add("(min-width: 900px)", function () {
         var dist = function () { return Math.max(0, track.scrollWidth - d.documentElement.clientWidth); };
         gsap.to(track, { x: function () { return -dist(); }, ease: "none",
-          scrollTrigger: { trigger: reel, start: "top top", end: function () { return "+=" + dist(); }, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
-        if (bar) gsap.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { trigger: reel, start: "top top", end: function () { return "+=" + dist(); }, scrub: true } });
+          scrollTrigger: { trigger: view, start: "center center", end: function () { return "+=" + dist(); }, pin: view, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
+        if (bar) gsap.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { trigger: view, start: "center center", end: function () { return "+=" + dist(); }, scrub: true } });
         return function () { gsap.set(track, { clearProps: "transform" }); };
       });
       mm.add("(max-width: 899px)", function () {
@@ -452,4 +452,34 @@
     next();
   }, { threshold: [0, .2, .25, .4, .6, .8] });
   cards.forEach(function (c) { near.observe(c.box); view.observe(c.box); });
+})();
+
+/* Music video. A short silent loop plays while it is on screen; the full video loads only when someone presses play. */
+(function () {
+  var box = document.querySelector("[data-mv] .mv-v"); if (!box) return;
+  var loop = box.querySelector(".mv-loop"), btn = box.querySelector(".mv-play"), full = null;
+  var auto = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+  loop.muted = true;
+  loop.addEventListener("playing", function () { if (!full) box.classList.add("live"); });
+  function close() { if (!full) return; var f = full; full = null; f.pause(); f.removeAttribute("src"); f.load(); f.remove(); box.classList.remove("full", "live"); if (auto) loop.play().catch(function () {}); btn.focus({ preventScroll: true }); }
+  btn.addEventListener("click", function () {
+    if (full) return;
+    var v = full = document.createElement("video");
+    v.className = "mv-full"; v.controls = true; v.preload = "auto"; v.src = "assets/video/uber-mubhvm.mp4";
+    v.setAttribute("aria-label", "UBER by MUBHVM, music video"); /* no playsinline: an iPhone opens it in its own full screen player */
+    v.addEventListener("ended", function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); close(); });
+    v.addEventListener("error", close);
+    v.addEventListener("webkitendfullscreen", close);
+    box.appendChild(v); loop.pause(); box.classList.add("full");
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    if (innerWidth <= 960 && v.requestFullscreen) v.requestFullscreen().catch(function () {});
+    v.focus({ preventScroll: true });
+  });
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (en) {
+    var e = en[en.length - 1];
+    if (full) { if (!e.isIntersecting && !document.fullscreenElement && !full.webkitDisplayingFullscreen) full.pause(); return; }
+    if (!auto) return;
+    if (e.isIntersecting) { if (!loop.src) loop.src = loop.getAttribute("data-src"); loop.play().catch(function () {}); } else loop.pause();
+  }, { threshold: 0, rootMargin: "-10% 0px" }).observe(box);
 })();
