@@ -385,3 +385,71 @@
   }, { threshold: .12 });
   io.observe(art);
 })();
+
+/* UGC videos. Each starts by itself, from the beginning and without sound, when you reach it, plays once,
+   and starts again the next time you come back. Only one plays at a time. A tap starts it with sound. */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll(".ugc-card:not([data-soon]) .ugc-v")).map(function (box) {
+    return { box: box, v: box.querySelector("video"), tap: box.querySelector(".ugc-tap"), label: box.querySelector(".ugc-tap span"), stop: box.querySelector(".ugc-stop"), seen: 0, done: false };
+  });
+  if (!cards.length) return;
+  var auto = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+  var now = null, loud = false;
+
+  function paint(c) {
+    var on = c === now;
+    c.box.classList.toggle("live", on && c.v.readyState > 1); c.box.classList.toggle("loud", on && !c.v.muted);
+    c.label.textContent = !on ? "Play with sound" : c.v.muted ? "Tap for sound" : "Sound on";
+    c.stop.hidden = !on;
+  }
+  function load(c) { if (!c.v.src) c.v.src = c.v.getAttribute("data-src"); }
+  function rest(c) { if (now === c) now = null; c.v.pause(); paint(c); }
+  function start(c, byHand) {
+    if (now && now !== c) { var old = now; old.done = true; rest(old); }
+    load(c); now = c; c.v.muted = !(loud || byHand);
+    try { c.v.currentTime = 0; } catch (e) {}
+    var p = c.v.play();
+    if (p && p.catch) p.catch(function (e) {
+      if (now !== c || !e || e.name === "AbortError") return;
+      if (!c.v.muted) { c.v.muted = true; var q = c.v.play(); if (q && q.catch) q.catch(function () { if (now === c) { c.done = true; rest(c); } }); paint(c); }
+      else { c.done = true; rest(c); } /* the phone refused to start it: the cover and its button stay */
+    });
+    paint(c);
+  }
+  function next() {
+    if (!auto || now || document.hidden) return;
+    var mid = innerHeight / 2, best = null, bd = 1e9;
+    cards.forEach(function (c) {
+      if (c.done || c.seen < .6) return;
+      var r = c.box.getBoundingClientRect(), dist = Math.abs(r.top + r.height / 2 - mid);
+      if (dist < bd - 2) { bd = dist; best = c; }
+    });
+    if (best) start(best, false);
+  }
+  cards.forEach(function (c) {
+    c.v.muted = true;
+    c.v.addEventListener("playing", function () { paint(c); });
+    c.v.addEventListener("ended", function () { c.done = true; rest(c); next(); });
+    c.tap.addEventListener("click", function () {
+      if (now === c && !c.v.muted) { loud = false; c.v.muted = true; paint(c); }
+      else { loud = true; start(c, true); }
+    });
+    c.stop.addEventListener("click", function () { cards.forEach(function (o) { o.done = true; }); rest(c); c.tap.focus({ preventScroll: true }); });
+    paint(c);
+  });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (now) { var c = now; c.done = false; rest(c); } } else next(); });
+  if (!("IntersectionObserver" in window)) return;
+  var near = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting && auto) { near.unobserve(e.target); cards.forEach(function (c) { if (c.box === e.target) { load(c); c.v.preload = "metadata"; } }); } });
+  }, { rootMargin: "60% 0px" });
+  var view = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { cards.forEach(function (c) {
+      if (c.box !== e.target) return;
+      c.seen = e.intersectionRatio;
+      if (now === c && c.seen < .4) rest(c);
+      if (c.seen < .25) c.done = false; /* out of sight: it may start again */
+    }); });
+    next();
+  }, { threshold: [0, .2, .25, .4, .6, .8] });
+  cards.forEach(function (c) { near.observe(c.box); view.observe(c.box); });
+})();
