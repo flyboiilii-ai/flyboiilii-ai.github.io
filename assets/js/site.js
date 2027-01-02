@@ -1,5 +1,5 @@
 /* Hady Ashraf · portfolio interactions.
-   The page is complete without this file. With it: smooth scroll, the hero entrance, the credits roll,
+   The page is complete without this file. With it: smooth scroll, the hero entrance, the credits poster,
    stacked case sheets, the JobPilot demo, the AI reel and small hover details.
    Everything that moves is skipped when the visitor prefers reduced motion. */
 (function () {
@@ -274,30 +274,6 @@
         .to(".hero .wrap", { scale: 0.94, transformOrigin: "50% 100%", ease: "none" }, 0);
     }
 
-    /* ---------- credits roll ---------- */
-    var figs = {}; $$(".credits-stage figure").forEach(function (f) { figs[f.getAttribute("data-media")] = f; });
-    var current = null;
-    function showMedia(key) {
-      if (key === current) return; current = key;
-      Object.keys(figs).forEach(function (k) { figs[k].classList.toggle("on", k === key); });
-    }
-    var credits = $$(".credit"), list = $(".credit-list"), activeLi = null;
-    function pickCredit() {
-      var mid = window.innerHeight / 2, best = null, bestD = 1e9;
-      credits.forEach(function (li) {
-        var r = li.getBoundingClientRect(), c = r.top + r.height / 2, dd = Math.abs(c - mid);
-        if (dd < bestD) { bestD = dd; best = li; }
-      });
-      if (best && bestD > window.innerHeight * 0.24) best = null;
-      if (best === activeLi) return;
-      if (activeLi) activeLi.classList.remove("on");
-      activeLi = best;
-      if (best) { best.classList.add("on"); showMedia(best.getAttribute("data-credit")); } else { showMedia(null); }
-    }
-    if (list) ST.create({ trigger: list, start: "top 75%", end: "bottom 25%", onUpdate: pickCredit, onToggle: pickCredit, onRefresh: pickCredit });
-    var big = $(".credits-end .big");
-    if (big) gsap.from(big, { "--x": 0, scale: 0.92, opacity: 0, ease: "expo.out", duration: 1.4, scrollTrigger: { trigger: big, start: "top 80%", once: true } });
-
     /* ---------- stacked sheets ---------- */
     var chain = $$(".work-intro, .sheet, .growth");
     chain.forEach(function (sec, i) {
@@ -385,4 +361,27 @@
     window.addEventListener("load", function () { ST.refresh(); });
     window.__st = ST;
   }
+})();
+
+/* Credits poster: a credit lights up its slice of work, and the other way round */
+(function () {
+  var sec = document.querySelector(".poster"); if (!sec) return;
+  var art = sec.querySelector(".po-art");
+  function light(k) {
+    art.classList.toggle("has-on", !!k);
+    sec.querySelectorAll("[data-slice],[data-bill]").forEach(function (e) { e.classList.toggle("on", !!k && (e.dataset.slice || e.dataset.bill) === k); });
+  }
+  if (matchMedia("(hover: hover) and (min-width: 761px)").matches) {
+    sec.querySelectorAll("[data-slice],[data-bill]").forEach(function (e) { e.addEventListener("pointerenter", function () { light(e.dataset.slice || e.dataset.bill); }); });
+    art.addEventListener("pointerleave", function () { light(null); });
+    sec.querySelector(".po-bill").addEventListener("pointerleave", function () { light(null); });
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.IntersectionObserver || !art.animate) return;
+  /* the slices drop in one after the other, once */
+  var figs = [].slice.call(art.children);
+  var io = new IntersectionObserver(function (en) {
+    if (!en[0].isIntersecting) return; io.disconnect();
+    figs.forEach(function (f, i) { f.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: 1100, delay: i * 70, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }); });
+  }, { threshold: .12 });
+  io.observe(art);
 })();
