@@ -1,4 +1,5 @@
-/* The $50,000 challenge: a shelf of the newest five websites, and the full list under it.
+/* The $50,000 challenge: a shelf of Day 1 and the newest three websites, and the full list under it.
+   A day shows from 6 PM Cairo time on its own date (CHALLENGE_NEXT in challenge-data.js), so new ones arrive by themselves.
    One site is open at a time; its page scrolls inside the window as you move, drag or use the slider.
    Reads window.CHALLENGE (challenge-data.js). Loads before site.js, so the page's scroll positions are measured with it. */
 (function () {
@@ -14,9 +15,24 @@
   function el(tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
 
-  /* ---------- build the shelf, newest first ---------- */
-  var list = data.slice().sort(function (a, b) { return a.day - b.day; });
-  var sites = list.slice(-5).reverse().map(function (s, i) {
+  /* ---------- the last day that is out, in Cairo time whatever the visitor's clock says ---------- */
+  function lastDay() {
+    var n = window.CHALLENGE_NEXT; if (!n) return Infinity;
+    var p = {};
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = +x.value; });
+    } catch (e) { var c = new Date(Date.now() + 72e5); p = { year: c.getUTCFullYear(), month: c.getUTCMonth() + 1, day: c.getUTCDate(), hour: c.getUTCHours() }; }
+    var at = n.date.split("-"), gone = Math.round((Date.UTC(p.year, p.month - 1, p.day) - Date.UTC(at[0], at[1] - 1, at[2])) / 864e5);
+    if (p.hour < n.hour) gone--;
+    return n.day - 1 + Math.max(0, gone + 1);
+  }
+
+  /* ---------- build the shelf: Day 1 always first, then the newest three ---------- */
+  var last = lastDay();
+  var list = data.filter(function (s) { return s.day <= last; }).sort(function (a, b) { return a.day - b.day; });
+  if (!list.length) return;
+  var sites = list.slice(0, 1).concat(list.slice(1).slice(-3).reverse()).map(function (s, i) {
     var art = el("article", "site"); art.style.setProperty("--c", s.color); art.style.setProperty("--i", s.ink); art.style.setProperty("--n", i);
     var tab = el("button", "site-tab"); tab.type = "button"; tab.setAttribute("aria-controls", "site-" + s.day);
     tab.setAttribute("aria-label", "Day " + s.day + ", " + s.name + ", " + s.city);
@@ -24,7 +40,10 @@
     var num = el("span", "site-num", s.day); num.setAttribute("aria-hidden", "true");
     var body = el("div", "site-body"); body.id = "site-" + s.day;
     var info = el("div", "site-info");
-    info.appendChild(el("p", "mono", "Day " + s.day + " · " + s.city));
+    var line = el("p", "mono", "Day " + s.day), tag = i === 0 ? "Where it started" : i === 1 ? "The newest" : "";
+    line.appendChild(el("span", tag ? "site-city" : "", " · " + s.city));
+    if (tag) line.appendChild(el("span", "site-tag", tag));
+    info.appendChild(line);
     info.appendChild(el("h3", "", s.name));
     var go = el("a", "btn small", "Open the site "); go.href = s.url; go.target = "_blank"; go.rel = "noopener";
     go.appendChild(el("span", "sr", "of " + s.name + ", in a new tab ")); var arr = el("span", "arr", "↗"); arr.setAttribute("aria-hidden", "true"); go.appendChild(arr);

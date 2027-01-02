@@ -8,7 +8,7 @@ assets/
   css/site.css             design tokens, layout, themes per case study
   js/site.js               smooth scroll, hero entrance, credits roll, stacked sheets, JobPilot demo, AI reel
   js/challenge-data.js     the $50,000 challenge: one line per website
-  js/challenge.js          the shelf of the newest five websites, and the View more list
+  js/challenge.js          the shelf (Day 1, then the newest three), and the View more list
   js/crm.js                the booking calendar illustration in the CRMs section (made-up homes and dates)
   js/pigment.js            the Egyptian blue WebGL field behind the hero
   js/tooth.js              the live 3D dental arch in the El Hoshy case (three.js, loads only near that section)
@@ -43,7 +43,8 @@ Or with git: commit and `git push` to `main`.
 
 ## Editing
 
-- **Add a challenge website:** add one line to `assets/js/challenge-data.js` and its pictures to `assets/img/challenge/`. The newest five and the View more list update themselves.
+- **Add a challenge website:** add one line to `assets/js/challenge-data.js` and its pictures to `assets/img/challenge/`. Day 1 stays first; the newest three and the View more list update themselves. A day shows from 6 PM Cairo time on its date.
+- **Skipped a day of the challenge:** change one setting, `CHALLENGE_NEXT` at the top of `assets/js/challenge-data.js`. `day` is the next day that is not posted yet and `date` is when it goes out; every later day moves with it.
 - **Order of the work:** newest first. Escape Away, Camel Solutions, El Hoshy, JobPilot, ORIA, Sandra, then the CRMs section, then More builds last. A new case goes on top, and in the `.work-index` list.
 - **CRM screens:** the CRMs section (`#crm`) holds one article per system. Only add real screens with made-up or hidden customer data.
 - **Legal:** the last section of `index.html`, with `#legal`, `#terms`, `#privacy` and `#refund` links.
