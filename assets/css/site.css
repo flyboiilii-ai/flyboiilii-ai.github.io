@@ -313,8 +313,8 @@ figure { margin: 0; }
   .po-art figure { height: 212px; flex: 1 1 18%; }
   .po-art figure:nth-child(3), .po-art figure:nth-child(4) { flex-grow: 1.9; }
   .po-art figure:nth-child(n+6) { flex-basis: 22%; }
-  .po-art [data-slice="growth"] img { transform: scale(1.8); transform-origin: 0 58%; }
-  .po-art [data-slice="crm"] img { transform: scale(1.5); transform-origin: 0 0; }
+  .po-art [data-slice="growth"] img { transform: scale(2.1); transform-origin: 0 58%; }
+  .po-art [data-slice="crm"] img { transform: scale(1.9); transform-origin: 0 0; }
   .po-art [data-slice="strategy"] img { object-position: 92% 50% !important; transform: scale(1.18); transform-origin: 60% 0; }
   .po-title { font-size: 21.5vw; white-space: normal; line-height: .84; margin-top: -.72em; }
   .po-title span { display: block; }
